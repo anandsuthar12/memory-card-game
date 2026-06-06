@@ -1,13 +1,17 @@
 let cards = [...document.querySelectorAll(".cards")];
 const parentCard = document.querySelector("#parentCard");
+
 let reset = document.querySelector("#resetBtn");
 let turnBtn = document.querySelector("#turnBtn");
+
 let p1 = document.querySelector("#p1point");
 let p2 = document.querySelector("#p2point");
+
 let whichPlayerBtn = document.querySelector("#turnBtn");
 
 // IMPORTANT this is the duplicate nodelist of cards
 // let dupCards = [...cards];
+
 let valueGivenArr = [];
 
 let turnCount = 0;
@@ -40,7 +44,7 @@ let picinfo = [
   "https://m.media-amazon.com/images/I/81mowZAL9vL._UF1000,1000_QL80_.jpg",
 ];
 
-let checkPresent = (rndm = null) => {
+let checkPresent = (rndm = undefined) => {
   for (let i of valueGivenArr) {
     if (rndm == i) {
       return true;
@@ -78,6 +82,7 @@ let workAtcard2 = (e) => {
     setTimeout(() => {
       e1.style.transform = `rotateY(-0.5turn)`;
       e1.style.filter = `brightness(0)`;
+
       e2.style.transform = `rotateY(-0.5turn)`;
       e2.style.filter = `brightness(0)`;
 
@@ -97,6 +102,7 @@ let workAtcard2 = (e) => {
 };
 
 let renderCards = () => {
+  console.log('render cards is ruuning')
   let crrIdx = 0;
   let idxCount = 1;
   let rndmIdx;
@@ -149,7 +155,8 @@ reset.addEventListener("click", (e) => {
 });
 
 parentCard.addEventListener("click", (e) => {
-  e.target.style.transform = `rotateY(0.5turn)`;
+  if(e.target.className=='cards'){
+    e.target.style.transform = `rotateY(0.5turn)`;
   e.target.style.filter = `brightness(1)`;
 
   turnCount += 1;
@@ -163,5 +170,6 @@ parentCard.addEventListener("click", (e) => {
     e2 = e.target;
     workAtcard2(e);
     checkWinner();
+  }
   }
 });
